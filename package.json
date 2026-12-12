@@ -1,0 +1,27 @@
+{
+  "name": "clc-ecosystem-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Career Lab Consulting corporate website — CLC One + FranchiseX",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "vite build && node scripts/gen-seo.mjs",
+    "preview": "vite preview --port 5181",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "framer-motion": "^12.43.0",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "sharp": "^0.35.6",
+    "vite": "^6.4.6"
+  }
+}
