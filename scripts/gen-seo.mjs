@@ -28,6 +28,7 @@ const routes = [
   ['/features', '0.8', 'monthly'],
   ['/screenshots', '0.7', 'monthly'],
   ['/contact', '0.8', 'yearly'],
+  ['/build-website', '0.8', 'monthly'],
   ['/privacy-policy', '0.3', 'yearly'],
   ['/terms-and-conditions', '0.3', 'yearly'],
 ];
@@ -38,5 +39,5 @@ ${routes.map(([p, pr, f]) => `  <url><loc>${site}${p}</loc><lastmod>${today}</la
 </urlset>
 `;
 writeFileSync('dist/sitemap.xml', xml);
-writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /build-website/edit/\nDisallow: /site-preview/\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`gen-seo: sitemap.xml (${routes.length} pages) and robots.txt for ${site}`);

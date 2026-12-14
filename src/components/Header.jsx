@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Menu, X, ArrowUpRight, LayoutDashboard, Phone, MessageCircle, GraduationCap, Clock, Lock, Network, UserCheck, FileText, IndianRupee, MapPin, BarChart3 } from 'lucide-react';
+import { ChevronDown, Menu, X, ArrowUpRight, WandSparkles, LayoutDashboard, Phone, MessageCircle, GraduationCap, Clock, Lock, Network, UserCheck, FileText, IndianRupee, MapPin, BarChart3 } from 'lucide-react';
 import logo from '../assets/clc-logo-light.png';
 
 const MENUS = {
@@ -161,8 +161,11 @@ export default function Header() {
         </nav>
 
         <div className="header-cta">
-          <Link to="/clc-one" className="btn btn-ghost btn-sm">Explore CLC One</Link>
-          <Link to="/franchisex" className="btn btn-ghost btn-sm">Explore FranchiseX</Link>
+          <Link to="/clc-one" className="btn btn-ghost btn-sm hide-md">Explore CLC One</Link>
+          <Link to="/franchisex" className="btn btn-ghost btn-sm hide-md">Explore FranchiseX</Link>
+          <Link to="/build-website" className="btn btn-teal btn-sm" title="Tell us your requirements — get your website with drag and drop">
+            <WandSparkles size={15} strokeWidth={2.2} aria-hidden="true" /> Build Your Website
+          </Link>
           <Link to="/contact" className="btn btn-primary btn-sm">
             Contact Us <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
           </Link>
@@ -211,6 +214,7 @@ export default function Header() {
             <div className="m-cta">
               <Link to="/clc-one" className="btn btn-ghost btn-lg">Explore CLC One</Link>
               <Link to="/franchisex" className="btn btn-ghost-teal btn-ghost btn-lg">Explore FranchiseX</Link>
+              <Link to="/build-website" className="btn btn-teal btn-lg">Build Your Website</Link>
               <Link to="/contact" className="btn btn-primary btn-lg">Contact Us</Link>
             </div>
           </motion.nav>
