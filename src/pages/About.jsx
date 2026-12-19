@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { Seo, Reveal, Stagger, StaggerItem, SectionHead, BrowserFrame, IconTile, ArrowLink, CtaBand } from '../components/ui';
-import { ABOUT_PILLARS, BUSINESS_LINES, WHY, shotSrc } from '../data/content';
+import { ABOUT_PILLARS, BUSINESS_LINES, BUSINESS_URLS, WHY, shotSrc } from '../data/content';
 import { COMPANY } from '../lib/site';
 
 const ECOSYSTEM = [
@@ -29,7 +30,13 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={0.15} className="row gap-8">
-              {BUSINESS_LINES.map((l) => <span key={l} className="chip">{l}</span>)}
+              {BUSINESS_LINES.map((l) =>
+                BUSINESS_URLS[l].startsWith('/') ? (
+                  <Link key={l} to={BUSINESS_URLS[l]} className="chip">{l}</Link>
+                ) : (
+                  <a key={l} href={BUSINESS_URLS[l]} className="chip">{l}</a>
+                )
+              )}
             </Reveal>
           </div>
           <Reveal delay={0.1}>

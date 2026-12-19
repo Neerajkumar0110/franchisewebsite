@@ -5,7 +5,7 @@ import mark from '../assets/clc-mark.png';
 import { Seo, Reveal, Stagger, StaggerItem, Counter, SectionHead, BrowserFrame, IconTile, ArrowLink, CtaBand } from '../components/ui';
 import { Timeline, ComparisonTable } from '../components/blocks';
 import Gallery from '../components/Gallery';
-import { CLC_MODULES, ABOUT_PILLARS, BUSINESS_LINES, GLANCE, COMPARISON, CLC_STEPS, FX_STEPS, WHY, FX_ROLES, shotSrc } from '../data/content';
+import { CLC_MODULES, ABOUT_PILLARS, BUSINESS_LINES, BUSINESS_URLS, MORE_ABOUT_URL, GLANCE, COMPARISON, CLC_STEPS, FX_STEPS, WHY, FX_ROLES, shotSrc } from '../data/content';
 import { CircleCheck, Users, FileText, IndianRupee, Wallet, BarChart3 } from 'lucide-react';
 
 const CLC_BULLETS = ['Lead management', 'Sales operations', 'Cloud calling & WhatsApp', 'LMS & live classes', 'HR, attendance & tasks', 'Business workflows'];
@@ -125,9 +125,15 @@ export default function Home() {
               Career Lab Consulting works across training, hiring, freelancing, AI development and SaaS products. CLC One is the platform our own teams use every day — sales, calling, classes, HR and support in one place. FranchiseX extends that ecosystem to franchise partners across India.
             </p>
             <div className="row gap-8">
-              {BUSINESS_LINES.map((l) => <span key={l} className="chip">{l}</span>)}
+              {BUSINESS_LINES.map((l) =>
+                BUSINESS_URLS[l].startsWith('/') ? (
+                  <Link key={l} to={BUSINESS_URLS[l]} className="chip">{l}</Link>
+                ) : (
+                  <a key={l} href={BUSINESS_URLS[l]} className="chip">{l}</a>
+                )
+              )}
             </div>
-            <div><ArrowLink to="/about">More about us</ArrowLink></div>
+            <div><ArrowLink to={MORE_ABOUT_URL} sameTab>More about us</ArrowLink></div>
           </Reveal>
           <Stagger className="grid-auto" style={{ '--min': '220px' }}>
             {ABOUT_PILLARS.map((p) => (

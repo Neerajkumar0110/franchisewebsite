@@ -149,8 +149,9 @@ export function IconTile({ icon: Icon, tone, size = 'md' }) {
   );
 }
 
-export function ArrowLink({ to, children, className = 'btn btn-ghost', ...rest }) {
-  const ext = /^https?:/.test(to);
+export function ArrowLink({ to, children, className = 'btn btn-ghost', sameTab = false, ...rest }) {
+  const abs = /^https?:/.test(to);
+  const ext = abs && !sameTab;
   const inner = (
     <>
       {children}
@@ -161,6 +162,10 @@ export function ArrowLink({ to, children, className = 'btn btn-ghost', ...rest }
     <a href={to} className={className} target="_blank" rel="noopener noreferrer" {...rest}>
       {inner}
       <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : abs ? (
+    <a href={to} className={className} {...rest}>
+      {inner}
     </a>
   ) : (
     <Link to={to} className={className} {...rest}>
