@@ -41,7 +41,6 @@ const LINKS = [
   { menu: 'fx' },
   { to: '/features', label: 'Features' },
   { to: '/screenshots', label: 'Solutions', title: 'Product screenshots and solutions' },
-  { to: '/contact', label: 'Contact Us' },
 ];
 
 function Dropdown({ id, menu, open, setOpen }) {
@@ -161,12 +160,10 @@ export default function Header() {
         </nav>
 
         <div className="header-cta">
-          <Link to="/clc-one" className="btn btn-ghost btn-sm hide-md">Explore CLC One</Link>
-          <Link to="/franchisex" className="btn btn-ghost btn-sm hide-md">Explore FranchiseX</Link>
           <Link to="/build-website" className="btn btn-teal btn-sm" title="Tell us your requirements — get your website with drag and drop">
             <WandSparkles size={15} strokeWidth={2.2} aria-hidden="true" /> Build Your Website
           </Link>
-          <Link to="/contact" className="btn btn-primary btn-sm">
+          <Link to="/contact" className="btn btn-primary btn-sm" title="Contact Career Lab Consulting" onClick={() => { setOpen(null); setMobile(false); }}>
             Contact Us <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         </div>
@@ -212,10 +209,8 @@ export default function Header() {
               )
             )}
             <div className="m-cta">
-              <Link to="/clc-one" className="btn btn-ghost btn-lg">Explore CLC One</Link>
-              <Link to="/franchisex" className="btn btn-ghost-teal btn-ghost btn-lg">Explore FranchiseX</Link>
               <Link to="/build-website" className="btn btn-teal btn-lg">Build Your Website</Link>
-              <Link to="/contact" className="btn btn-primary btn-lg">Contact Us</Link>
+              <Link to="/contact" className="btn btn-primary btn-lg" onClick={() => setMobile(false)}>Contact Us</Link>
             </div>
           </motion.nav>
         )}

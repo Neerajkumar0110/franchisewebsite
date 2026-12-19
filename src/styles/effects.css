@@ -1,0 +1,176 @@
+/* Career Lab Consulting — space background + hover effects.
+   Additive layer on top of global.css: it uses the existing colour tokens and does not
+   change any colour, font, layout or content. Remove the import in main.jsx to switch it off. */
+
+/* =====================================================================
+   1. SPACE BACKGROUND
+   ===================================================================== */
+.space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.space-bg canvas { position: absolute; inset: 0; display: block; }
+
+/* slow drifting nebula glows in the brand blue and teal */
+.space-nebula { position: absolute; border-radius: 50%; will-change: transform; }
+.space-nebula.n1 {
+  width: 70vmax; height: 70vmax; left: -22vmax; top: -26vmax;
+  background: radial-gradient(closest-side, rgba(91, 140, 255, 0.16), rgba(91, 140, 255, 0.05) 55%, transparent 100%);
+  animation: nebula-a 46s ease-in-out infinite alternate;
+}
+.space-nebula.n2 {
+  width: 64vmax; height: 64vmax; right: -24vmax; bottom: -28vmax;
+  background: radial-gradient(closest-side, rgba(45, 212, 191, 0.12), rgba(45, 212, 191, 0.04) 55%, transparent 100%);
+  animation: nebula-b 58s ease-in-out infinite alternate;
+}
+@keyframes nebula-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vmax, 7vmax, 0) scale(1.18); } }
+@keyframes nebula-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-8vmax, -6vmax, 0) scale(0.92); } }
+
+/* hero: slowly turning orbit rings, each with a small "planet" */
+.hero::before,
+.hero::after {
+  content: ''; position: absolute; left: 50%; top: 42%; z-index: 0; pointer-events: none; border-radius: 50%; aspect-ratio: 1;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 88%); mask-image: linear-gradient(180deg, #000 35%, transparent 88%);
+}
+.hero::before {
+  width: min(1180px, 135vw);
+  border: 1px dashed rgba(157, 187, 255, 0.16);
+  background:
+    radial-gradient(circle at 50% 0, rgba(157, 187, 255, 1) 0 3px, rgba(157, 187, 255, 0.28) 4px 10px, transparent 11px),
+    radial-gradient(circle at 50% 100%, rgba(94, 234, 212, 0.9) 0 2px, rgba(94, 234, 212, 0.22) 3px 8px, transparent 9px);
+  animation: orbit-cw 90s linear infinite;
+}
+.hero::after {
+  width: min(1620px, 185vw);
+  border: 1px solid rgba(94, 234, 212, 0.1);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(94, 234, 212, 0.9) 0 2.5px, rgba(94, 234, 212, 0.2) 3.5px 9px, transparent 10px),
+    radial-gradient(circle at 88% 82%, rgba(157, 187, 255, 0.85) 0 2px, rgba(157, 187, 255, 0.2) 3px 8px, transparent 9px);
+  animation: orbit-ccw 140s linear infinite;
+}
+@keyframes orbit-cw { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes orbit-ccw { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+.hero > .container { position: relative; z-index: 1; }
+
+/* hero entrance: the badge glows softly, the accent word gets a slow light sweep */
+.hero-badge { animation: badge-pulse 4.5s ease-in-out infinite; }
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 140, 255, 0); }
+  50% { box-shadow: 0 0 28px -4px rgba(91, 140, 255, 0.45); }
+}
+.hero .accent-blue {
+  background: linear-gradient(100deg, #9dbbff 0%, #9dbbff 38%, #e6efff 50%, #9dbbff 62%, #9dbbff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: accent-sweep 6s ease-in-out infinite;
+}
+@keyframes accent-sweep { 0%, 15% { background-position: 120% 0; } 70%, 100% { background-position: -120% 0; } }
+
+/* =====================================================================
+   2. HOVER EFFECTS
+   ===================================================================== */
+
+/* ---- cursor spotlight + glowing edge on cards (position set by Layout.jsx) ---- */
+.card, .product-card, .shot, .stat { --mx: 50%; --my: 50%; }
+.shot, .stat { position: relative; }
+.card::before, .product-card::before, .shot::before, .stat::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(124, 163, 255, 0.13), transparent 62%);
+  transition: opacity 0.35s ease;
+}
+.card::after, .product-card::after, .shot::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; opacity: 0;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(157, 187, 255, 0.75), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 0.35s ease;
+}
+.teal.card::before, .product-card.teal::before, .card.teal::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(45, 212, 191, 0.12), transparent 62%); }
+.teal.card::after, .product-card.teal::after, .card.teal::after { background: radial-gradient(300px circle at var(--mx) var(--my), rgba(94, 234, 212, 0.7), transparent 65%); }
+.card:hover::before, .product-card:hover::before, .shot:hover::before, .stat:hover::before,
+.card:hover::after, .product-card:hover::after, .shot:hover::after { opacity: 1; }
+
+/* ---- icon tiles react when their card is hovered ---- */
+.icon-tile { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.25s ease, border-color 0.25s ease; }
+.card:hover .icon-tile, .product-card:hover .icon-tile, .dd-item:hover .icon-tile {
+  transform: translateY(-2px) scale(1.1) rotate(-4deg);
+  background: rgba(91, 140, 255, 0.2); border-color: rgba(157, 187, 255, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(91, 140, 255, 0.7);
+}
+.card:hover .icon-tile.teal, .product-card:hover .icon-tile.teal, .dd-item:hover .icon-tile.teal {
+  background: rgba(45, 212, 191, 0.2); border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(45, 212, 191, 0.65);
+}
+.card-title { transition: color 0.25s ease; }
+.card:hover .card-title { color: #fff; }
+
+/* ---- buttons: light sweep, deeper lift, arrow nudge ---- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after, .btn-teal::after, .btn-ghost::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+.btn-ghost::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.12), transparent); }
+.btn-primary:hover::after, .btn-teal:hover::after, .btn-ghost:hover::after { transform: translateX(230%) skewX(-18deg); transition: transform 0.75s ease; }
+.btn:disabled::after { display: none; }
+.btn svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.btn:hover > svg:last-child { transform: translate(3px, -3px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(91, 140, 255, 0.85); }
+.btn-teal:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(45, 212, 191, 0.8); }
+.btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(157, 187, 255, 0.6); }
+.btn-ghost-teal:hover { border-color: rgba(94, 234, 212, 0.8); box-shadow: 0 12px 28px -14px rgba(45, 212, 191, 0.7); }
+
+/* ---- header ---- */
+.brand img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease; }
+.brand:hover img { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(124, 163, 255, 0.45)); }
+.nav-link { transition: color 0.2s ease, background 0.2s ease; }
+.nav-link:not(.active)::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:not(.active):hover::after, .dd.open > .nav-link::after { transform: scaleX(1); }
+.dd-item { transition: background 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.dd-item:hover { transform: translateX(4px); background: rgba(91, 140, 255, 0.09); }
+.dd-item b { transition: color 0.2s ease; }
+.dd-item:hover b { color: #fff; }
+
+/* ---- chips, stats, screenshots, frames ---- */
+.chip { transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+.chip:hover { transform: translateY(-2px); border-color: rgba(157, 187, 255, 0.5); background: rgba(91, 140, 255, 0.1); color: #fff; box-shadow: 0 10px 22px -12px rgba(91, 140, 255, 0.7); }
+.stat { transition: background 0.3s ease; }
+.stat:hover { background: rgba(91, 140, 255, 0.06); }
+.stat b { display: inline-block; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+.stat:hover b { transform: translateY(-3px) scale(1.04); color: #cfe0ff; }
+.shot { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.shot:hover { transform: translateY(-5px); box-shadow: var(--shadow-blue); border-color: rgba(157, 187, 255, 0.4); }
+.shot img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.shot:hover img { transform: scale(1.05); }
+.frame { transition: box-shadow 0.4s ease, border-color 0.4s ease; }
+.frame:hover { border-color: rgba(157, 187, 255, 0.4); }
+.frame.glow-blue:hover { box-shadow: 0 55px 130px -36px rgba(91, 140, 255, 0.8); }
+.frame.glow-teal:hover { box-shadow: 0 55px 130px -36px rgba(45, 212, 191, 0.75); }
+
+/* ---- footer ---- */
+.footer-col a { position: relative; transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); align-self: flex-start; }
+.footer-col a:hover { transform: translateX(5px); }
+.social { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease; }
+.social:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -10px rgba(91, 140, 255, 0.75); }
+.to-top { transition: transform 0.25s ease, color 0.2s ease, background 0.2s ease; }
+.to-top:hover { transform: translateY(-3px); }
+
+/* ---- touch devices: no sticky hover states ---- */
+@media (hover: none) {
+  .card::before, .card::after, .product-card::before, .product-card::after, .shot::before, .shot::after, .stat::before { display: none; }
+}
+
+/* ---- reduced motion: keep every state change, drop the movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  .space-nebula, .hero::before, .hero::after, .hero-badge, .hero .accent-blue { animation: none; }
+  .hero .accent-blue { background-position: 50% 0; }
+  .btn-primary:hover::after, .btn-teal:hover::after, .btn-ghost::after { transition: none; transform: translateX(-130%) skewX(-18deg); }
+  .card:hover .icon-tile, .product-card:hover .icon-tile, .dd-item:hover .icon-tile, .dd-item:hover, .chip:hover,
+  .stat:hover b, .shot:hover, .shot:hover img, .footer-col a:hover, .social:hover, .to-top:hover,
+  .btn:hover > svg:last-child, .brand:hover img, .btn-primary:hover, .btn-teal:hover, .btn-ghost:hover { transform: none; }
+}

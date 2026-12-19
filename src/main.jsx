@@ -5,6 +5,7 @@ import { MotionConfig } from 'framer-motion';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import './styles/global.css';
+import './styles/effects.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(
