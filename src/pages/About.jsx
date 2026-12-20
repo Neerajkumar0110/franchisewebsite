@@ -29,7 +29,7 @@ export default function About() {
                 Career Lab Consulting brings training, hiring, freelancing, AI development and software under one roof. To run all of it, we built CLC One — and to take our programs to more cities, we built FranchiseX.
               </p>
             </Reveal>
-            <Reveal delay={0.15} className="row gap-8">
+            <Reveal delay={0.15} className="row gap-8 ac-grid">
               {BUSINESS_LINES.map((l) =>
                 BUSINESS_URLS[l].startsWith('/') ? (
                   <Link key={l} to={BUSINESS_URLS[l]} className="chip">{l}</Link>
@@ -48,7 +48,7 @@ export default function About() {
       <section className="section section-line">
         <div className="container stack gap-40">
           <SectionHead eyebrow="What we do" title="One company, one connected ecosystem" lead="Each line of business runs on the same platform, so a learner, a hire or a franchise partner is never lost between teams." />
-          <Stagger className="grid-auto" style={{ '--min': '300px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '300px' }}>
             {ECOSYSTEM.map(([t, d]) => (
               <StaggerItem key={t} className="card hover-lift stack gap-8">
                 <h3 className="card-title">{t}</h3>
@@ -72,7 +72,7 @@ export default function About() {
               <ArrowLink to="/franchisex" className="btn btn-ghost btn-ghost-teal">Explore FranchiseX</ArrowLink>
             </div>
           </Reveal>
-          <Stagger className="grid-auto" style={{ '--min': '220px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '220px' }}>
             {ABOUT_PILLARS.map((p) => (
               <StaggerItem key={p.title} className="card hover-lift stack gap-12">
                 <IconTile icon={p.icon} />
@@ -87,7 +87,7 @@ export default function About() {
       <section className="section section-line">
         <div className="container stack gap-40">
           <SectionHead eyebrow="What we stand for" title="Principles behind both platforms" size="h2-sm" />
-          <Stagger className="grid-auto" style={{ '--min': '260px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '260px' }}>
             {WHY.slice(0, 4).map((w) => (
               <StaggerItem key={w.title} className="card hover-lift stack gap-12">
                 <w.icon size={26} strokeWidth={1.7} color="#9dbbff" aria-hidden="true" />

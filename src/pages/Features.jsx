@@ -31,7 +31,7 @@ export default function Features() {
             <SectionHead eyebrow="CLC One" title="CRM & business management" lead={`${CLC_ALL.length} capabilities across sales, communication, learning, people and security.`} />
             <ArrowLink to="/clc-one">Explore CLC One</ArrowLink>
           </div>
-          <Stagger className="grid-auto" style={{ '--min': '270px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '270px' }}>
             {CLC_ALL.map((m) => (
               <StaggerItem key={m.title} className="card card-grad hover-lift stack gap-12">
                 <IconTile icon={m.icon} />
@@ -49,7 +49,7 @@ export default function Features() {
             <SectionHead eyebrow="FranchiseX" tone="teal" title="Franchise & referral management" lead={`${FX_FEATURES.length} capabilities from partner sign-up to admission, fees and payouts.`} />
             <ArrowLink to="/franchisex" className="btn btn-ghost btn-ghost-teal">Explore FranchiseX</ArrowLink>
           </div>
-          <Stagger className="grid-auto" style={{ '--min': '270px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '270px' }}>
             {FX_FEATURES.map((m) => (
               <StaggerItem key={m.title} className="card hover-lift teal stack gap-12">
                 <IconTile icon={m.icon} tone="teal" />
@@ -74,7 +74,7 @@ export default function Features() {
       <section className="section section-line">
         <div className="container stack gap-40">
           <SectionHead eyebrow="Why choose CLC" title="What you get with either platform" size="h2-sm" />
-          <Stagger className="grid-auto" style={{ '--min': '260px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '260px' }}>
             {WHY.map((w) => (
               <StaggerItem key={w.title} className="card hover-lift stack gap-12">
                 <w.icon size={26} strokeWidth={1.7} color="#9dbbff" aria-hidden="true" />

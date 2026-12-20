@@ -104,7 +104,7 @@ export default function Home() {
       {/* ===== At a glance ===== */}
       <section aria-label="At a glance" style={{ padding: '8px 0 24px' }}>
         <div className="container">
-          <Reveal className="stats">
+          <Reveal className="stats ac-grid">
             {GLANCE.map((g) => (
               <div key={g.label} className="stat">
                 <b><Counter value={g.value} /></b>
@@ -124,7 +124,7 @@ export default function Home() {
             <p className="lead">
               Career Lab Consulting works across training, hiring, freelancing, AI development and SaaS products. CLC One is the platform our own teams use every day — sales, calling, classes, HR and support in one place. FranchiseX extends that ecosystem to franchise partners across India.
             </p>
-            <div className="row gap-8">
+            <div className="row gap-8 ac-grid">
               {BUSINESS_LINES.map((l) =>
                 BUSINESS_URLS[l].startsWith('/') ? (
                   <Link key={l} to={BUSINESS_URLS[l]} className="chip">{l}</Link>
@@ -133,9 +133,9 @@ export default function Home() {
                 )
               )}
             </div>
-            <div><ArrowLink to={MORE_ABOUT_URL} sameTab>More about us</ArrowLink></div>
+            <div><ArrowLink to={MORE_ABOUT_URL} sameTab className="btn btn-ghost ac-btn">More about us</ArrowLink></div>
           </Reveal>
-          <Stagger className="grid-auto" style={{ '--min': '220px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '220px' }}>
             {ABOUT_PILLARS.map((p) => (
               <StaggerItem key={p.title} className="card hover-lift stack gap-12">
                 <IconTile icon={p.icon} />
@@ -154,10 +154,10 @@ export default function Home() {
             <SectionHead eyebrow="CLC One" title="Intelligent CRM & Business Management" lead="Every department works in one system — each person sees only the modules their role allows." />
             <ArrowLink to="/clc-one">See every module</ArrowLink>
           </div>
-          <Stagger className="grid-auto" style={{ '--min': '270px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '270px' }}>
             {CLC_MODULES.map((m) => (
               <StaggerItem key={m.title}>
-                <Link to="/clc-one" className="card card-grad hover-lift stack gap-12" style={{ height: '100%', display: 'flex' }}>
+                <Link to="/clc-one" className="card card-grad hover-lift ac-card stack gap-12" style={{ height: '100%', display: 'flex' }}>
                   <IconTile icon={m.icon} />
                   <h3 className="card-title">{m.title}</h3>
                   <p className="card-text">{m.text}</p>
@@ -234,7 +234,7 @@ export default function Home() {
       <section className="section">
         <div className="container stack gap-40">
           <SectionHead eyebrow="Why choose CLC" title="Built around how the work actually happens" />
-          <Stagger className="grid-auto" style={{ '--min': '260px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '260px' }}>
             {WHY.map((w) => (
               <StaggerItem key={w.title} className="card hover-lift stack gap-12">
                 <w.icon size={26} strokeWidth={1.7} color="#9dbbff" aria-hidden="true" />

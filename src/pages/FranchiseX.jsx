@@ -38,7 +38,7 @@ export default function FranchiseX() {
       <section className="section section-line" id="roles">
         <div className="container stack gap-40">
           <SectionHead eyebrow="Role-based access" tone="teal" title="Five roles, each with its own view" lead="Partners see only their own referrals and network. CLC’s admins see everything and set the rules." />
-          <Stagger className="grid-auto" style={{ '--min': '210px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '210px' }}>
             {FX_ROLES.map((r) => (
               <StaggerItem key={r.title} className={`card hover-lift${r.tone === 'teal' ? ' teal' : ''} stack gap-12`}>
                 <IconTile icon={r.icon} tone={r.tone} />
@@ -72,11 +72,11 @@ export default function FranchiseX() {
             <h2 className="h2">Territory, district by district</h2>
             <p className="lead">Franchisors hold states and districts; franchisees run districts under them. A PIN code fills in city and state on sign-up, and reports show conversion for every district.</p>
             <div className="row gap-12">
-              <div className="card" style={{ padding: '18px 22px', borderColor: 'rgba(94,234,212,.25)', background: 'rgba(45,212,191,.06)' }}>
+              <div className="card ac-card ac-c4" style={{ padding: '18px 22px', borderColor: 'rgba(94,234,212,.25)', background: 'rgba(45,212,191,.06)' }}>
                 <b style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 32, lineHeight: 1.1 }}><Counter value={FX_DISTRICT_TOTALS.states} /></b>
                 <span className="small">States and union territories</span>
               </div>
-              <div className="card" style={{ padding: '18px 22px', borderColor: 'rgba(94,234,212,.25)', background: 'rgba(45,212,191,.06)' }}>
+              <div className="card ac-card ac-c6" style={{ padding: '18px 22px', borderColor: 'rgba(94,234,212,.25)', background: 'rgba(45,212,191,.06)' }}>
                 <b style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 32, lineHeight: 1.1 }}><Counter value={FX_DISTRICT_TOTALS.districts} /></b>
                 <span className="small">Districts in the allocation list</span>
               </div>
@@ -88,7 +88,7 @@ export default function FranchiseX() {
 
       <section className="section section-line" id="documents">
         <div className="container grid-auto" style={{ '--min': '480px', '--gap': '24px' }}>
-          <Reveal className="card card-pad-lg hover-lift teal stack gap-16">
+          <Reveal className="card card-pad-lg hover-lift teal ac-card ac-c2 stack gap-16">
             <IconTile icon={ShieldCheck} tone="teal" size="lg" />
             <h3 className="h3" style={{ fontSize: 26 }}>Documents &amp; verification</h3>
             <p className="body">Each candidate’s documents are uploaded, checked and marked Verified or Rejected with a reason. Identity and bank details are stored encrypted and shown masked.</p>
@@ -96,7 +96,7 @@ export default function FranchiseX() {
               {FX_DOC_STATES.map(([t, c]) => <span key={t} className={`pill ${c}`}>{t}</span>)}
             </div>
           </Reveal>
-          <Reveal delay={0.08} className="card card-pad-lg hover-lift teal stack gap-16">
+          <Reveal delay={0.08} className="card card-pad-lg hover-lift teal ac-card ac-c3 stack gap-16">
             <IconTile icon={IndianRupee} tone="teal" size="lg" />
             <h3 className="h3" style={{ fontSize: 26 }}>Fees, EMI &amp; payouts</h3>
             <p className="body">Fees are tracked per candidate with EMI plans: no-cost EMI up to a set number of months, reducing interest beyond it. Collaborators earn a set amount per admission, paid on a fixed day each month.</p>
@@ -130,7 +130,7 @@ export default function FranchiseX() {
       <section className="section section-line">
         <div className="container stack gap-40">
           <SectionHead eyebrow="Everything in FranchiseX" tone="teal" title="The complete feature set" size="h2-sm" />
-          <Stagger className="grid-auto" style={{ '--min': '270px' }}>
+          <Stagger className="grid-auto ac-grid" style={{ '--min': '270px' }}>
             {FX_FEATURES.map((m) => (
               <StaggerItem key={m.title} className="card hover-lift teal stack gap-12">
                 <IconTile icon={m.icon} tone="teal" />
@@ -144,16 +144,16 @@ export default function FranchiseX() {
 
       <section className="section section-line">
         <div className="container grid-auto" style={{ '--min': '480px', '--gap': '24px', alignItems: 'start' }}>
-          <Reveal className="card card-pad-lg stack gap-24">
+          <Reveal className="card card-pad-lg ac-card ac-c1 stack gap-24">
             <h2 className="h3">The partner journey</h2>
             <Timeline steps={FX_STEPS} tone="teal" />
           </Reveal>
           <div className="stack gap-24">
-            <Reveal className="card card-pad-lg stack gap-16">
+            <Reveal className="card card-pad-lg ac-card ac-c5 stack gap-16">
               <h2 className="h3">On the public FranchiseX website</h2>
               <CheckList items={FX_PUBLIC} tone="teal" />
             </Reveal>
-            <Reveal delay={0.08} className="card card-pad-lg stack gap-16">
+            <Reveal delay={0.08} className="card card-pad-lg ac-card ac-c7 stack gap-16">
               <h2 className="h3">Live today vs. being finalised</h2>
               <div className="row gap-12" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
                 <span className="pill teal" style={{ flex: 'none' }}>Live</span>
