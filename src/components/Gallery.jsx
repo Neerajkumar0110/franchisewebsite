@@ -154,7 +154,7 @@ export default function Gallery({ limit, showFilters = true }) {
       {list.length === 0 ? (
         <p className="small" style={{ textAlign: 'center' }}>No screenshots match this filter yet.</p>
       ) : (
-        <Stagger key={`${product}-${category}`} className="grid-auto" style={{ '--min': '340px', '--gap': '22px' }}>
+        <Stagger key={`${product}-${category}`} className="grid-auto ac-grid shots-grid" style={{ '--min': '340px', '--gap': '22px' }}>
           {list.map((s, i) => (
             <StaggerItem key={s.id}>
               <ShotCard shot={s} onOpen={() => setOpen(i)} />

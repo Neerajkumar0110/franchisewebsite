@@ -554,3 +554,146 @@ textarea.input { min-height: 150px; padding: 14px 16px; resize: vertical; line-h
   .stat:hover b, .shot:hover, .shot:hover img, .footer-col a:hover, .social:hover, .to-top:hover, .opt:hover, .btn-text:hover,
   .btn:hover > svg:last-child, .brand:hover img, .btn-primary:hover, .btn-teal:hover, .btn-ghost:hover { transform: none; }
 }
+
+/* =====================================================================
+   COLOURFUL CARD, ICON-TILE AND CHIP HOVER EFFECTS
+   Each card/chip/tile takes its own accent colour (--ac) from the brand-friendly palette
+   below; the glow, shadow, border and icon tile all follow that same colour.
+   Used on: Home + About page (About sections), FranchiseX, Features, Solutions.
+   ===================================================================== */
+.ac-c1, .ac-grid > :nth-child(8n+1) { --ac: 91,140,255; }
+.ac-c2, .ac-grid > :nth-child(8n+2) { --ac: 45,212,191; }
+.ac-c3, .ac-grid > :nth-child(8n+3) { --ac: 167,139,250; }
+.ac-c4, .ac-grid > :nth-child(8n+4) { --ac: 251,191,36; }
+.ac-c5, .ac-grid > :nth-child(8n+5) { --ac: 251,113,133; }
+.ac-c6, .ac-grid > :nth-child(8n+6) { --ac: 74,222,128; }
+.ac-c7, .ac-grid > :nth-child(8n+7) { --ac: 56,189,248; }
+.ac-c8, .ac-grid > :nth-child(8n+8) { --ac: 251,146,60; }
+
+:is(.ac-grid > .card, .ac-card) { transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
+:is(.ac-grid > .card, .ac-card)::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--ac), 0.16), transparent 62%), linear-gradient(180deg, rgba(var(--ac), 0.08), transparent 55%); }
+:is(.ac-grid > .card, .ac-card)::after { background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--ac), 0.9), transparent 65%); }
+
+/* icon tiles: icon in the card's colour at rest */
+:is(.ac-grid > .card, .ac-card) .icon-tile.icon-tile { color: rgb(var(--ac)); background: rgba(var(--ac), 0.13); border-color: rgba(var(--ac), 0.34); box-shadow: 0 8px 20px -12px rgba(var(--ac), 0.55); }
+:is(.ac-grid > .card, .ac-card) > svg { stroke: rgb(var(--ac)); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease; }
+:is(.ac-grid > .card, .ac-card) .card-title { transition: color 0.25s ease; }
+
+/* chips + "More about us" button */
+.ac-grid > .chip { border-color: rgba(var(--ac), 0.3); transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+.ac-grid > .chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; background: rgb(var(--ac)); box-shadow: 0 0 9px rgba(var(--ac), 0.9); transition: transform 0.25s ease; }
+.btn.ac-btn { --ac: 167, 139, 250; }
+
+@media (hover: hover) {
+  :is(.ac-grid > .card, .ac-card):hover {
+    translate: 0 -6px;
+    border-color: rgba(var(--ac), 0.6);
+    box-shadow: 0 28px 56px -24px rgba(var(--ac), 0.7), 0 0 0 1px rgba(var(--ac), 0.16), inset 0 2px 0 rgba(var(--ac), 0.85);
+  }
+  :is(.ac-grid > .card, .ac-card):hover .card-title { color: color-mix(in srgb, rgb(var(--ac)) 55%, #fff); }
+  :is(.ac-grid > .card, .ac-card):hover .icon-tile.icon-tile,
+  :is(.ac-grid > .card, .ac-card) .icon-tile.icon-tile:hover {
+    background: rgb(var(--ac)); border-color: transparent; color: #06101f;
+    box-shadow: 0 16px 32px -8px rgba(var(--ac), 0.85);
+    transform: translateY(-3px) scale(1.12) rotate(-6deg);
+  }
+  :is(.ac-grid > .card, .ac-card):hover > svg { transform: translateY(-3px) scale(1.18) rotate(-6deg); filter: drop-shadow(0 8px 12px rgba(var(--ac), 0.75)); }
+  .ac-grid > .chip:hover { transform: translateY(-3px); border-color: rgba(var(--ac), 0.75); background: rgba(var(--ac), 0.16); color: #fff; box-shadow: 0 14px 28px -10px rgba(var(--ac), 0.85); }
+  .ac-grid > .chip:hover::before { transform: scale(1.5); }
+  .btn.ac-btn:hover { border-color: rgba(var(--ac), 0.75); background: rgba(var(--ac), 0.16); color: #fff; box-shadow: 0 14px 30px -10px rgba(var(--ac), 0.85); }
+}
+
+/* =====================================================================
+   SOLUTIONS PAGE (screenshots): card animation + tighter spacing
+   ===================================================================== */
+.solutions-gallery { padding-bottom: 20px; }
+.solutions-gallery + .section-tight { padding-top: 20px; }
+@keyframes shot-in { from { opacity: 0; transform: translateY(34px) scale(0.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.shots-grid > * .shot { animation: shot-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: 0.7s; }
+.shots-grid > :nth-child(1) .shot { animation-delay: 0.04s; }
+.shots-grid > :nth-child(2) .shot { animation-delay: 0.08s; }
+.shots-grid > :nth-child(3) .shot { animation-delay: 0.12s; }
+.shots-grid > :nth-child(4) .shot { animation-delay: 0.16s; }
+.shots-grid > :nth-child(5) .shot { animation-delay: 0.20s; }
+.shots-grid > :nth-child(6) .shot { animation-delay: 0.24s; }
+.shots-grid > :nth-child(7) .shot { animation-delay: 0.28s; }
+.shots-grid > :nth-child(8) .shot { animation-delay: 0.32s; }
+.shots-grid > :nth-child(9) .shot { animation-delay: 0.36s; }
+.shots-grid > :nth-child(10) .shot { animation-delay: 0.40s; }
+.shots-grid > :nth-child(11) .shot { animation-delay: 0.44s; }
+.shots-grid > :nth-child(12) .shot { animation-delay: 0.48s; }
+.shots-grid .shot { border-color: rgba(var(--ac), 0.2); }
+.shots-grid .shot::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--ac), 0.16), transparent 62%); }
+.shots-grid .shot::after { background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--ac), 0.9), transparent 65%); }
+.shots-grid .shot .zoom { position: relative; }
+.shots-grid .shot .zoom::after { content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.2), transparent); transform: skewX(-18deg); }
+.shots-grid .shot .shot-meta b { transition: color 0.25s ease; }
+.shots-grid .shot .pill { transition: box-shadow 0.3s ease; }
+@media (hover: hover) {
+  .shots-grid .shot:hover { transform: translateY(-8px); border-color: rgba(var(--ac), 0.6); box-shadow: 0 30px 60px -24px rgba(var(--ac), 0.7), inset 0 2px 0 rgba(var(--ac), 0.85); }
+  .shots-grid .shot:hover .zoom::after { left: 130%; transition: left 0.8s ease; }
+  .shots-grid .shot:hover .shot-meta b { color: color-mix(in srgb, rgb(var(--ac)) 55%, #fff); }
+  .shots-grid .shot:hover .pill { box-shadow: 0 0 16px -2px rgba(var(--ac), 0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shots-grid > * .shot { animation: none; }
+  :is(.ac-grid > .card, .ac-card):hover, .ac-grid > .chip:hover, .shots-grid .shot:hover { translate: none; transform: none; }
+  :is(.ac-grid > .card, .ac-card):hover .icon-tile.icon-tile, :is(.ac-grid > .card, .ac-card):hover > svg { transform: none; }
+}
+
+/* =====================================================================
+   HOME: animated stats strip, animated call-to-action band
+   (CLC One tiles and "Why choose CLC" cards reuse the colourful card effects above)
+   ===================================================================== */
+
+/* stats strip: a soft light sweeps across now and then; each number gets its own colour on hover */
+.stats { position: relative; }
+.stats::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; pointer-events: none; z-index: 2;
+  background: linear-gradient(100deg, transparent, rgba(157, 187, 255, 0.1), transparent);
+  transform: skewX(-18deg); animation: stats-sweep 7s ease-in-out infinite;
+}
+@keyframes stats-sweep { 0%, 55% { left: -40%; } 100% { left: 125%; } }
+.stat > span { transition: color 0.3s ease; }
+.stats .stat::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none; z-index: 2;
+  background: linear-gradient(90deg, rgb(var(--ac)), transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stats .stat::before { background: radial-gradient(360px circle at var(--mx) var(--my), rgba(var(--ac), 0.18), transparent 65%); }
+@media (hover: hover) {
+  .stats .stat:hover { background: rgba(var(--ac), 0.08); }
+  .stats .stat:hover::after { transform: scaleX(1); }
+  .stats .stat:hover b { color: color-mix(in srgb, rgb(var(--ac)) 60%, #fff); text-shadow: 0 0 26px rgba(var(--ac), 0.75); transform: translateY(-4px) scale(1.08); }
+  .stats .stat:hover > span { color: #d3dbea; }
+}
+
+/* call-to-action band: travelling light around the border, drifting glows and a pulsing button */
+.cta-band > * { z-index: 1; }
+.cta-band::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 220%; aspect-ratio: 1; z-index: 0; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 68%, rgba(91, 140, 255, 0.95) 80%, rgba(94, 234, 212, 0.95) 90%, transparent 100%);
+  transform: translate(-50%, -50%) rotate(0deg); animation: cta-spin 8s linear infinite;
+}
+.cta-band::after {
+  content: ''; position: absolute; inset: 1.5px; border-radius: 30.5px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(520px 260px at 12% 0%, rgba(91, 140, 255, 0.24), transparent 62%) 0 0 / 140% 140% no-repeat,
+    radial-gradient(460px 260px at 92% 100%, rgba(45, 212, 191, 0.18), transparent 62%) 0 0 / 140% 140% no-repeat,
+    #0c1426;
+  animation: cta-drift 12s ease-in-out infinite alternate;
+}
+@keyframes cta-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes cta-drift { from { background-position: 0 0, 100% 100%, 0 0; } to { background-position: 60% 40%, 40% 60%, 0 0; } }
+.cta-band .btn { animation: cta-pulse 2.8s ease-out infinite; }
+@keyframes cta-pulse { 0% { box-shadow: 0 0 0 0 rgba(91, 140, 255, 0.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(91, 140, 255, 0); } }
+.cta-band .btn-teal { animation-name: cta-pulse-teal; }
+@keyframes cta-pulse-teal { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(45, 212, 191, 0); } }
+.cta-band .btn:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stats::after, .cta-band::before, .cta-band::after, .cta-band .btn { animation: none; }
+  .cta-band::before { opacity: 0.5; }
+  .stats .stat:hover b { transform: none; }
+}

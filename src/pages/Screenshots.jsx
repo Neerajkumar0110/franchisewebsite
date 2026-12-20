@@ -15,7 +15,7 @@ export default function Screenshots() {
           </Reveal>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 16 }}>
+      <section className="section solutions-gallery" style={{ paddingTop: 16 }}>
         <div className="container stack gap-24">
           <Gallery />
           <p className="small" style={{ textAlign: 'center', margin: 0 }}>
